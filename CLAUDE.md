@@ -12,7 +12,7 @@ image too (`filters._portable_blur`). resvg serves only as a reference in the co
 
 ## Tech Stack
 
-- **Python**: 3.11+, CPython only (the target services run 3.14)
+- **Python**: 3.11+, CPython only (the target services run 3.15)
 - **Package Manager**: uv
 - **Build Backend**: hatchling, `src/` layout
 - **Linting/Formatting**: ruff, line length 240
@@ -176,7 +176,7 @@ run in a process of their own: `tests/helpers.py` installs weasysvg on import.
 
 ## CI/CD
 
-- **CI** (`ci.yml`): actionlint and zizmor; tests on Python 3.11 to 3.14 with Pango and fonts from apt;
+- **CI** (`ci.yml`): actionlint and zizmor; tests on Python 3.11 to 3.15 with Pango and fonts from apt;
   SonarCloud; build.
 - **Scorecard** (`scorecard.yml`): OpenSSF Scorecard, weekly and on push to main.
 - **Release** (`release.yml`): on `v*` tags, tests, one build with signed provenance, then PyPI

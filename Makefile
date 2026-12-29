@@ -1,6 +1,6 @@
 # Tests and the visual bench run in Docker: WeasyPrint needs Pango, which macOS lacks.
 IMAGE ?= weasysvg-test
-BASE ?= python:3.14-slim-trixie@sha256:a2b82f3c48559aa0a8446d9af49826b6e2b2016f4cd2afabfe6013ec53729170
+BASE ?= python:3.15-slim-trixie@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a
 RUN = docker run --rm --volume "$(CURDIR):/src"
 
 .PHONY: lint test test-image upstream hooks visual visual-image visual-baseline visual-check comparison references review
