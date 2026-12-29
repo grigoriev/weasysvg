@@ -39,16 +39,16 @@ jobs:
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       - name: Set up Python
-        run: uv python install 3.14
+        run: uv python install 3.15
 
       # The project pins WeasyPrint to the version it supports: lift the pin for this run only. A newer
-      # WeasyPrint may drop the oldest Python weasysvg supports; the run uses 3.14 alone.
+      # WeasyPrint may drop the oldest Python weasysvg supports; the run uses 3.15 alone.
       - name: Install the newest WeasyPrint
         env:
-          UV_PYTHON: "3.14"
+          UV_PYTHON: "3.15"
           TARGET: ${{ matrix.weasyprint }}
         run: |
-          sed -i 's/^requires-python = .*/requires-python = ">=3.14"/' pyproject.toml
+          sed -i 's/^requires-python = .*/requires-python = ">=3.15"/' pyproject.toml
           if [ "$TARGET" = main ]; then
             uv add --no-sync "weasyprint @ git+https://github.com/Kozea/WeasyPrint@main"
           else
@@ -61,14 +61,14 @@ jobs:
         id: tests
         continue-on-error: true
         env:
-          UV_PYTHON: "3.14"
+          UV_PYTHON: "3.15"
         run: uv run --no-sync pytest tests/ -q
 
       - name: Probes and hooks
         id: probes
         continue-on-error: true
         env:
-          UV_PYTHON: "3.14"
+          UV_PYTHON: "3.15"
         run: uv run --no-sync pytest upstream -q
 
       - name: Summary

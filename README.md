@@ -25,7 +25,7 @@ service needs no browser.
 
 ## Installation
 
-weasysvg runs on CPython 3.11 to 3.14.
+weasysvg runs on CPython 3.11 to 3.15.
 
 Install it from PyPI:
 
